@@ -2,12 +2,15 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
     <title>Panduan Pengguna (User Guide) — Aplikasi KoinTekin</title>
     <style>
       /* =======================================================================
-       DESAIN BUKU MANUAL & KOTRETAN KERTAS (RESPONSIVE + SIAP CETAK PDF)
-       ======================================================================= */
+         DESAIN BUKU MANUAL & KOTRETAN KERTAS (RESPONSIVE HP + SIAP CETAK PDF)
+         ======================================================================= */
       :root {
         --meja: #e5e0d5;
         --kertas: #fcfbf7;
@@ -27,57 +30,15 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+        -webkit-tap-highlight-color: transparent;
       }
+
       body {
         background-color: var(--meja);
         color: var(--tinta-hitam);
-        font-family:
-          "Segoe UI",
-          system-ui,
-          -apple-system,
-          sans-serif;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         line-height: 1.65;
         padding: 20px 14px 60px;
-      }
-
-      /* Bar Aksi Atas (Tidak ikut tercetak di PDF) */
-      .toolbar-atas {
-        max-width: 880px;
-        margin: 0 auto 16px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        background: #1e293b;
-        color: #fff;
-        padding: 12px 18px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      }
-      .toolbar-atas span {
-        font-size: 0.9rem;
-        font-weight: 500;
-      }
-      .btn-pdf {
-        background: #22c55e;
-        color: #052e16;
-        border: none;
-        padding: 9px 18px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 0.92rem;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition:
-          transform 0.1s,
-          opacity 0.15s;
-      }
-      .btn-pdf:hover {
-        opacity: 0.92;
-        transform: translateY(-1px);
       }
 
       /* Lembar Buku Manual */
@@ -85,7 +46,7 @@
         max-width: 880px;
         margin: 0 auto;
         background-color: var(--kertas);
-        border-radius: 6px;
+        border-radius: 8px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         position: relative;
         overflow: hidden;
@@ -101,29 +62,74 @@
         width: 1.5px;
         background-color: var(--margin-merah);
         pointer-events: none;
+        z-index: 1;
       }
 
       header {
-        padding: 28px 32px 20px 74px;
+        padding: 24px 32px 20px 74px;
         border-bottom: 2px solid var(--tinta-hitam);
       }
+
       .kicker {
         font-family: monospace;
         font-size: 0.8rem;
         color: var(--abu);
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-
+        letter-spacing: 0.04em;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
       }
+
+      .btn-kembali {
+        text-decoration: none;
+        color: var(--tinta-hitam);
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 0.82rem;
+        text-transform: none;
+      }
+
+      .btn-kembali:hover {
+        background: #e2e8f0;
+      }
+
+      .btn-pdf {
+        background: #22c55e;
+        color: #052e16;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: transform 0.1s, opacity 0.15s;
+      }
+
+      .btn-pdf:hover {
+        opacity: 0.92;
+      }
+
       header h1 {
         font-family: "Georgia", serif;
-        font-size: 1.85rem;
+        font-size: 1.8rem;
         margin: 4px 0 6px;
         line-height: 1.25;
       }
+
       header p {
         color: var(--abu);
         font-size: 0.95rem;
@@ -138,16 +144,19 @@
         background: #f1efea;
         border-bottom: 1px solid var(--garis);
       }
+
       .nav-bab a {
         text-decoration: none;
         font-size: 0.85rem;
         font-weight: 600;
         color: var(--tinta-hitam);
-        padding: 4px 10px;
-        border-radius: 4px;
+        padding: 6px 12px;
+        border-radius: 6px;
         background: #fff;
         border: 1px solid #cbd5e1;
+        text-align: center;
       }
+
       .nav-bab a:hover {
         border-color: var(--tinta-biru);
         color: var(--tinta-biru);
@@ -155,7 +164,7 @@
 
       /* Konten Utama */
       .konten {
-        padding: 28px 36px 40px 74px;
+        padding: 28px 36px 36px 74px;
       }
 
       section {
@@ -172,14 +181,14 @@
       }
 
       h3 {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
         color: var(--tinta-biru);
         margin: 18px 0 8px;
       }
 
       p {
         margin-bottom: 10px;
-        font-size: 0.96rem;
+        font-size: 0.95rem;
       }
 
       ol,
@@ -187,9 +196,10 @@
         margin-left: 20px;
         margin-bottom: 14px;
       }
+
       li {
         margin-bottom: 6px;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
       }
 
       code {
@@ -198,7 +208,7 @@
         color: #1e40af;
         padding: 2px 6px;
         border-radius: 4px;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
       }
 
       /* Kartu Step-by-Step + Mockup Antarmuka Aplikasi */
@@ -206,32 +216,36 @@
         border: 1px solid #cbd5e1;
         background: #ffffff;
         border-radius: 8px;
-        padding: 18px;
-        margin: 14px 0 22px;
+        padding: 16px;
+        margin: 14px 0 20px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         break-inside: avoid;
       }
+
       .step-badge {
         display: inline-block;
         background: var(--tinta-hitam);
         color: #fff;
         font-family: monospace;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        padding: 3px 10px;
+        padding: 4px 10px;
         border-radius: 4px;
         margin-bottom: 8px;
+        line-height: 1.4;
       }
 
-      /* Ilustrasi UI Mini (Visual Preview Langkah di dalam Panduan) */
+      /* Ilustrasi UI Mini */
       .ui-mockup {
         margin-top: 12px;
         border: 1.5px solid #334155;
         background: #fcfbf7;
         border-radius: 6px;
-        padding: 14px 16px;
+        padding: 12px 14px;
         font-family: "Cambria Math", "Georgia", serif;
+        overflow-wrap: anywhere;
       }
+
       .ui-mockup-label {
         font-family: monospace;
         font-size: 0.72rem;
@@ -240,83 +254,96 @@
         display: block;
         margin-bottom: 6px;
       }
+
       .mock-select {
         border: 1px solid #94a3b8;
         background: #fff;
         padding: 6px 10px;
         border-radius: 4px;
         font-family: "Segoe UI", sans-serif;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         display: flex;
         justify-content: space-between;
+        gap: 8px;
         margin-bottom: 10px;
       }
+
       .mock-integral {
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         flex-wrap: wrap;
       }
+
       .mock-int-stack {
         display: inline-flex;
         flex-direction: column;
         align-items: center;
         line-height: 1;
       }
+
       .mock-bound {
         border: 1px dashed #1d4ed8;
         color: #1d4ed8;
         padding: 1px 8px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         border-radius: 3px;
-        min-width: 28px;
+        min-width: 26px;
         text-align: center;
       }
+
       .mock-ink {
         color: #1d4ed8;
         border-bottom: 1.5px dashed #1d4ed8;
-        padding: 0 6px;
+        padding: 0 5px;
         font-weight: bold;
       }
+
       .mock-btn {
         margin-top: 10px;
         background: #1e293b;
         color: #fff;
         text-align: center;
-        padding: 7px;
-        border-radius: 4px;
+        padding: 8px;
+        border-radius: 5px;
         font-family: "Segoe UI", sans-serif;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         font-weight: 600;
       }
+
       .mock-result-ok {
         background: #dcfce7;
         border-left: 4px solid #15803d;
         padding: 10px 12px;
         border-radius: 4px;
-        font-size: 1rem;
+        font-size: 0.98rem;
       }
+
       .mock-result-err {
         background: #fee2e2;
         border-left: 4px solid #b91c1c;
         padding: 10px 12px;
         border-radius: 4px;
         font-family: "Segoe UI", sans-serif;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
 
       /* Tabel Kasus Uji */
       .table-wrap {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
         margin-top: 10px;
+        border-radius: 6px;
       }
+
       table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         background: #fff;
       }
+
       th,
       td {
         border: 1px solid #cbd5e1;
@@ -324,29 +351,34 @@
         text-align: left;
         vertical-align: top;
       }
+
       th {
         background: #f1f5f9;
         font-weight: 700;
         color: var(--tinta-hitam);
       }
+
       .status-ok {
         color: #15803d;
         font-weight: 700;
         white-space: nowrap;
       }
 
-      /* Kotak Pernyataan AI */
-      .ai-box {
-        background: #f8fafc;
-        border-left: 4px solid #1d4ed8;
-        padding: 14px 16px;
-        border-radius: 4px;
-        font-size: 0.93rem;
+      footer {
+        display: block;
+        text-align: center;
+        padding: 8px 16px 28px;
+      }
+
+      footer .developer {
+        font-size: 0.8rem;
+        color: var(--abu);
+        line-height: 1.5;
       }
 
       /* =======================================================================
-       ATURAN KHUSUS EKSPOR KE PDF (@media print)
-       ======================================================================= */
+         ATURAN KHUSUS EKSPOR KE PDF (@media print)
+         ======================================================================= */
       @media print {
         @page {
           size: A4 portrait;
@@ -356,7 +388,8 @@
           background: #ffffff !important;
           padding: 0 !important;
         }
-        .toolbar-atas,
+        .btn-kembali,
+        .btn-pdf,
         .nav-bab {
           display: none !important;
         }
@@ -378,65 +411,123 @@
           margin-bottom: 22px;
         }
         .step-box,
-        table,
-        .ai-box {
+        table {
           break-inside: avoid;
         }
       }
 
-      footer {
-        display: block;
-        text-align: center;
-        padding: 0px 0px 20px;
-      }
-
-      footer .developer {
-        font-size: small;
-        color: var(--abu);
-      }
-
-      /* Responsif Layar Kecil (HP) */
+      /* =======================================================================
+         OPTIMASI LAYAR HP KECIL (<= 640px & <= 380px)
+         ======================================================================= */
       @media (max-width: 640px) {
         body {
           padding: 0;
+          background-color: var(--kertas);
         }
+
         .dokumen {
           border-radius: 0;
+          box-shadow: none;
         }
+
         .dokumen::before {
-          left: 18px;
+          left: 14px;
         }
+
+        header {
+          padding: 14px 14px 14px 24px;
+        }
+
+        .btn-kembali,
+        .btn-pdf {
+          width: 100%;
+          justify-content: center;
+          min-height: 40px;
+        }
+
+        header h1 {
+          font-size: 1.35rem;
+        }
+
+        header p {
+          font-size: 0.88rem;
+        }
+
+        /* Daftar isi otomatis menjadi grid 2x2 yang simetris di HP */
+        .nav-bab {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+          padding: 10px 14px 10px 24px;
+        }
+
+        .nav-bab a {
+          font-size: 0.8rem;
+          padding: 8px 6px;
+        }
+
+        .konten {
+          padding: 18px 14px 28px 24px;
+        }
+
+        h2 {
+          font-size: 1.2rem;
+        }
+
+        h3 {
+          font-size: 1rem;
+        }
+
+        .step-box {
+          padding: 12px;
+        }
+
+        .ui-mockup {
+          padding: 10px;
+        }
+
+        .mock-integral {
+          font-size: 1.05rem;
+          gap: 6px;
+        }
+
+        .table-wrap table {
+          min-width: 540px;
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .dokumen::before {
+          left: 10px;
+        }
+
         header,
         .nav-bab,
         .konten {
-          padding-left: 30px;
-          padding-right: 16px;
+          padding-left: 18px;
+          padding-right: 10px;
         }
+
         header h1 {
-          font-size: 1.45rem;
+          font-size: 1.22rem;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Bilah Ekspor PDF (Otomatis hilang saat dicetak/disimpan sebagai PDF) -->
-    <!-- <div class="toolbar-atas">
-    <span>📖 Panduan Pengguna &amp; Manual Pengujian — Aplikasi Kotretan Integral (Kasus E)</span>
-  </div> -->
-
     <div class="dokumen">
       <header>
         <div class="kicker">
-          <a href="math app.html">Kembali Ke Aplikasi</a> | Dokumen Manual &amp;
-          Panduan Pengguna |
-          <button class="btn-pdf" onclick="window.print()">
-            Ekspor / Simpan sebagai PDF
+          <a href="index.html" class="btn-kembali">← Kembali Ke Aplikasi</a>
+          <button type="button" class="btn-pdf" onclick="window.print()">
+            🖨️ Ekspor / Simpan sebagai PDF
           </button>
         </div>
         <h1>Panduan Pengguna: Kotretan Integral &amp; Teknik Integrasi</h1>
         <p>
           Manual pengoperasian langkah demi langkah (step-by-step), ilustrasi
-          antarmuka, pengujian kasus wajib, dan pernyataan penggunaan AI.
+          antarmuka, dan pengujian kasus wajib.
         </p>
       </header>
 
@@ -449,13 +540,11 @@
       </nav>
 
       <main class="konten">
-        <!-- ===================================================================
-           BAB 1: CARA MENJALANKAN APLIKASI
-           =================================================================== -->
+        <!-- BAB 1 -->
         <section id="bab1">
           <h2>1. Cara Menjalankan Aplikasi</h2>
           <p>
-            Aplikasi <strong>Kotretan Integral (Kasus E)</strong> dibangun
+            Aplikasi <strong>KoinTekin (Kotretan Integral)</strong> dibangun
             menggunakan HTML, CSS, dan JavaScript standar sehingga berjalan
             secara luring (<em>offline</em>) langsung di peramban web
             (<em>browser</em>) tanpa perlu instalasi Python atau server
@@ -463,95 +552,78 @@
           </p>
           <ol>
             <li>
-              Siapkan berkas kode sumber aplikasi bernama
-              <code>index.html</code> di komputer, laptop, atau ponsel Anda.
+              Pastikan berkas <code>index.html</code>, <code>style.css</code>,
+              <code>script.js</code>, dan <code>userguide.html</code> berada di
+              dalam satu folder yang sama.
             </li>
             <li>
-              Buka pengelola berkas (<em>File Explorer</em> di Windows atau
-              <em>Finder</em> di macOS).
+              Buka pengelola berkas (<em>File Explorer</em> di Windows,
+              <em>Finder</em> di macOS, atau <em>File Manager</em> di HP).
             </li>
             <li>
-              Klik dua kali berkas <code>index.html</code> (atau klik kanan
-              &rarr; <em>Open with</em> &rarr; pilih Google Chrome, Microsoft
-              Edge, Firefox, atau Safari).
-            </li>
-            <li>
-              Lembar kerja buku kotretan interaktif akan langsung terbuka dan
-              siap digunakan.
+              Klik dua kali berkas <code>index.html</code> untuk membuka
+              aplikasi di Chrome, Edge, Safari, atau Firefox.
             </li>
           </ol>
         </section>
 
-        <!-- ===================================================================
-           BAB 2: DAFTAR FITUR UTAMA
-           =================================================================== -->
+        <!-- BAB 2 -->
         <section id="bab2">
           <h2>2. Daftar Fitur Utama Aplikasi</h2>
           <ul>
             <li>
-              <strong>Empat Pilihan Teknik Integrasi:</strong> Mendukung
-              Integral Dasar Polinomial (&int; (ax&sup2; + bx + c) dx),
-              Substitusi 1 (&int; (ax + b)&#8319; dx), Substitusi 2 (&int;
-              x(ax&sup2; + b)&#8319; dx), dan Integral Parsial (&int; x(ax +
-              b)&#8319; dx).
+              <strong>Empat Pilihan Teknik Integrasi:</strong> Integral Dasar
+              Polinomial (&int; (ax&sup2; + bx + c) dx), Substitusi 1 (&int; (ax
+              + b)&#8319; dx), Substitusi 2 (&int; x(ax&sup2; + b)&#8319; dx),
+              dan Integral Parsial (&int; x(ax + b)&#8319; dx).
             </li>
             <li>
-              <strong>Input Kotretan Interaktif:</strong> Pengguna mengisi
-              koefisien dan pangkat langsung di atas pola persamaan bertinta
-              biru serta mengisi batas bawah (<em>a</em>) dan atas (<em>b</em>)
-              langsung di ujung tanda &int;.
+              <strong>Input Kotretan Interaktif:</strong> Mengisi koefisien dan
+              pangkat langsung di atas pola persamaan bertinta biru serta batas
+              bawah (<em>a</em>) dan atas (<em>b</em>) di ujung tanda &int;.
             </li>
             <li>
               <strong>Pemandu Langkah Runtut:</strong> Menampilkan tahapan
               pemilihan <em>u</em>, turunan <em>du</em>, perubahan batas
-              <em>u</em> (untuk integral tentu), pemilihan <em>u</em> dan
-              <em>dv</em> (untuk parsial), hingga perhitungan
-              <em>F(b) &minus; F(a)</em>.
+              <em>u</em>, pemilihan <em>u</em> &amp; <em>dv</em>, hingga
+              evaluasi <em>F(b) &minus; F(a)</em>.
             </li>
             <li>
-              <strong>Validasi Input Otomatis:</strong> Menolak masukan yang
-              tidak terdefinisi (seperti <em>a</em> = 0, pangkat <em>n</em> =
-              &minus;1 pada substitusi, atau <em>n</em> = &minus;1 dan
-              <em>n</em> = &minus;2 pada parsial) beserta alasan singkatnya.
+              <strong>Validasi Input Otomatis:</strong> Menolak masukan tidak
+              terdefinisi (seperti <em>a</em> = 0, <em>n</em> = &minus;1 pada
+              substitusi, atau <em>n</em> = &minus;1 dan &minus;2 pada parsial).
             </li>
             <li>
               <strong>Verifikasi Turunan Otomatis:</strong> Menurunkan kembali
               hasil anti-turunan <em>F(x)</em> menjadi <em>F'(x)</em> dan
-              mencocokkannya dengan integran awal <em>f(x)</em> di titik
+              mencocokkannya dengan integran <em>f(x)</em> di titik
               <em>x</em> = 0, 1, dan 2.
             </li>
             <li>
               <strong>Tombol Uji Cepat (Preset):</strong> Memuat soal contoh dan
-              kasus uji wajib hanya dengan satu kali klik.
+              kasus uji wajib hanya dengan satu sentuhan.
             </li>
           </ul>
         </section>
 
-        <!-- ===================================================================
-           BAB 3: PANDUAN PENGGUNAAN STEP-BY-STEP DENGAN ILUSTRASI
-           =================================================================== -->
+        <!-- BAB 3 -->
         <section id="bab3">
           <h2>3. Panduan Penggunaan Step-by-Step</h2>
 
-          <!-- SKENARIO A -->
           <h3>A. Menghitung Integral Tak Tentu (Hasil Memuat Konstanta + C)</h3>
           <div class="step-box">
             <span class="step-badge"
-              >LANGKAH 1 &amp; 2 — PILIH JENIS INTEGRAL &amp; KOSONGKAN
-              BATAS</span
+              >LANGKAH 1 &amp; 2 — PILIH JENIS &amp; KOSONGKAN BATAS</span
             >
             <p>
-              Pilih jenis integral pada menu pilihan pertama (misalnya
-              <strong>Integral Parsial</strong>), lalu pastikan kotak kecil
-              batas atas (<strong>b</strong>) dan batas bawah
-              (<strong>a</strong>) di simbol &int; dalam keadaan
+              Pilih jenis integral (misalnya <strong>Integral Parsial</strong>),
+              lalu pastikan kotak kecil batas atas (<strong>b</strong>) dan batas
+              bawah (<strong>a</strong>) di simbol &int; dalam keadaan
               <strong>kosong</strong>. Isi koefisien bertinta biru sesuai soal
               (contoh: &int; x(1x + 1)&sup1; dx).
             </p>
             <div class="ui-mockup">
-              <span class="ui-mockup-label"
-                >Tampilan Input pada Layar Aplikasi:</span
-              >
+              <span class="ui-mockup-label">Tampilan Input pada Layar:</span>
               <div class="mock-select">
                 <span>Integral Parsial: &int; x(ax + b)&#8319; dx</span
                 ><span>&#9662;</span>
@@ -559,7 +631,7 @@
               <div class="mock-integral">
                 <div class="mock-int-stack">
                   <span class="mock-bound">b</span>
-                  <span style="font-size: 2.1rem">&int;</span>
+                  <span style="font-size: 2rem">&int;</span>
                   <span class="mock-bound">a</span>
                 </div>
                 <span
@@ -576,8 +648,7 @@
 
           <div class="step-box">
             <span class="step-badge"
-              >LANGKAH 3 — BACA HASIL TAK TENTU (+ C) &amp; RINCIAN
-              LANGKAH</span
+              >LANGKAH 3 — BACA HASIL TAK TENTU (+ C)</span
             >
             <p>
               Setelah menekan tombol hitung, kotak hijau menampilkan
@@ -586,9 +657,7 @@
               rumus parsial.
             </p>
             <div class="ui-mockup">
-              <span class="ui-mockup-label"
-                >Tampilan Hasil pada Layar Aplikasi:</span
-              >
+              <span class="ui-mockup-label">Tampilan Hasil pada Layar:</span>
               <div class="mock-result-ok">
                 <strong>Hasil Integral Tak Tentu:</strong><br />
                 F(x) = x(1x + 1)&sup2; / (2) &minus; (1x + 1)&sup3; / (6) + C
@@ -596,17 +665,15 @@
             </div>
           </div>
 
-          <!-- SKENARIO B -->
           <h3>B. Menghitung Integral Tentu (Mengisi Batas a dan b)</h3>
           <div class="step-box">
             <span class="step-badge"
-              >LANGKAH 1 &amp; 2 — ISI BATAS BAWAH (a), BATAS ATAS (b), &amp;
-              KOEFISIEN</span
+              >LANGKAH 1 &amp; 2 — ISI BATAS a, b, &amp; KOEFISIEN</span
             >
             <p>
               Pilih jenis integral (misalnya <strong>Substitusi 2</strong>),
-              lalu ketikkan batas bawah <strong>a = 0</strong> dan batas atas
-              <strong>b = 1</strong> pada kotak kecil di simbol &int;. Isi
+              ketikkan batas bawah <strong>a = 0</strong> dan batas atas
+              <strong>b = 1</strong> pada kotak kecil di simbol &int;, lalu isi
               koefisien soal &int; x(1x&sup2; + 1)&sup3; dx.
             </p>
             <div class="ui-mockup">
@@ -620,7 +687,7 @@
               <div class="mock-integral">
                 <div class="mock-int-stack">
                   <span class="mock-bound">1</span>
-                  <span style="font-size: 2.1rem">&int;</span>
+                  <span style="font-size: 2rem">&int;</span>
                   <span class="mock-bound">0</span>
                 </div>
                 <span
@@ -634,7 +701,7 @@
 
           <div class="step-box">
             <span class="step-badge"
-              >LANGKAH 3 — PERIKSA PERUBAHAN BATAS u &amp; EVALUASI F(b) &minus;
+              >LANGKAH 3 — PERUBAHAN BATAS u &amp; EVALUASI F(b) &minus;
               F(a)</span
             >
             <p>
@@ -656,12 +723,10 @@
             </div>
           </div>
 
-          <!-- SKENARIO C -->
           <h3>C. Memeriksa Tabel Verifikasi Turunan (x = 0, 1, 2)</h3>
           <div class="step-box">
             <span class="step-badge"
-              >LANGKAH VERIFIKASI — MEMBANDINGKAN F'(x) DENGAN INTEGRAN
-              f(x)</span
+              >LANGKAH VERIFIKASI — MEMBANDINGKAN F'(x) DENGAN f(x)</span
             >
             <p>
               Gulir ke bagian bawah hasil perhitungan. Aplikasi menurunkan
@@ -677,8 +742,8 @@
               <table>
                 <tr>
                   <th>Titik x</th>
-                  <th>Nilai Integran f(x)</th>
-                  <th>Nilai Turunan F'(x)</th>
+                  <th>Integran f(x)</th>
+                  <th>Turunan F'(x)</th>
                   <th>Status</th>
                 </tr>
                 <tr>
@@ -703,20 +768,17 @@
             </div>
           </div>
 
-          <!-- SKENARIO D -->
           <h3>D. Validasi Input Tidak Didukung &amp; Tombol Uji Cepat</h3>
           <div class="step-box">
             <span class="step-badge"
               >PENANGANAN INPUT INVALID &amp; PRESET DEMO</span
             >
             <p>
-              Jika pengguna memasukkan pangkat
-              <strong>n = &minus;1</strong> pada templat substitusi (atau
-              <em>a</em> = 0), aplikasi akan menolak perhitungan dan menampilkan
-              kotak peringatan merah berisi penjelasan matematis yang singkat.
-              Anda juga dapat menekan deretan tombol
-              <strong>Uji Cepat</strong> di bagian atas halaman untuk menguji
-              seluruh soal contoh secara instan.
+              Jika pengguna memasukkan pangkat <strong>n = &minus;1</strong> pada
+              templat substitusi (atau <em>a</em> = 0), aplikasi menolak
+              perhitungan dan menampilkan kotak peringatan merah. Anda juga
+              dapat menekan tombol <strong>Uji Cepat</strong> di bagian atas
+              halaman untuk menguji seluruh soal contoh secara instan.
             </p>
             <div class="ui-mockup">
               <span class="ui-mockup-label"
@@ -732,14 +794,12 @@
           </div>
         </section>
 
-        <!-- ===================================================================
-           BAB 4: TABEL PENGUJIAN APLIKASI (MINIMAL 5 KASUS UJI)
-           =================================================================== -->
+        <!-- BAB 4 -->
         <section id="bab4">
           <h2>4. Tabel Pengujian Aplikasi (Minimal 5 Kasus Uji)</h2>
           <p>
-            Berikut adalah perbandingan hasil perhitungan manual dengan keluaran
-            aplikasi untuk menguji seluruh fitur wajib dan kasus uji wajib:
+            Perbandingan hasil perhitungan manual dengan keluaran aplikasi
+            *(geser tabel ke samping jika menggunakan layar HP kecil)*:
           </p>
           <div class="table-wrap">
             <table>
@@ -842,7 +902,7 @@
         <p class="developer">
           Oleh Sabilal Rasya &bull; Muhammad Farrel As-Shafwan &bull; Taufik
           Hidayat
-          <br>
+          <br />
           💖
         </p>
       </footer>
