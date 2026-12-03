@@ -254,6 +254,17 @@ th, td {
 }
 th { background: #F1F5F9; }
 
+footer{
+    display: block;
+    text-align: center;
+    padding: 0px 0px 20px;
+}
+
+footer .developer{
+    font-size: small;
+    color: var(--abu);
+}
+
 /* Responsif Layar HP */
 @media (max-width: 600px) {
     body { padding: 0; }
